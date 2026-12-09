@@ -11,14 +11,14 @@ function initialFromHash() {
   return { m, af: p.get('af') !== '0', n: Math.max(1, Number(p.get('n')) || 1) };
 }
 
-const inputCls = 'w-full rounded-xl bg-white/[0.04] border border-white/10 px-4 py-3 text-[15px] text-white placeholder:text-white/30 outline-none focus:border-fen-green/70 focus:bg-white/[0.06] transition';
+const inputCls = 'input-l';
 
 function Field({ label, children, hint }) {
   return (
     <label className="flex flex-col gap-1.5">
-      <span className="font-mono text-[10.5px] tracking-[0.12em] text-white/55 uppercase">{label}</span>
+      <span className="font-mono text-[10.5px] tracking-[0.12em] text-[#280071]/80 uppercase">{label}</span>
       {children}
-      {hint && <span className="text-[11.5px] text-white/40">{hint}</span>}
+      {hint && <span className="text-[11.5px] text-fen-gray/80">{hint}</span>}
     </label>
   );
 }
@@ -89,8 +89,8 @@ export default function Inscripcion() {
   }
 
   return (
-    <div className="bg-deep min-h-screen text-white">
-      <header className="nav-shell sticky top-0 z-50 backdrop-blur-xl">
+    <div className="sec-light min-h-screen">
+      <header className="sticky top-0 z-50 bg-[#050B16]">
         <div className="max-w-6xl mx-auto px-6 h-[72px] flex items-center justify-between">
           <a href="#/"><img src="/logos/fenalco-santander-cb.svg" alt="Fenalco Santander" className="h-10 w-auto" /></a>
           <a href="#/" className="text-sm text-white/60 hover:text-white">← Volver</a>
@@ -98,27 +98,27 @@ export default function Inscripcion() {
       </header>
 
       <main className="max-w-6xl mx-auto px-6 py-10 lg:py-14 grid lg:grid-cols-[1.4fr_1fr] gap-8 items-start">
-        <form onSubmit={enviar} className="glass p-6 lg:p-8 flex flex-col gap-6" noValidate={false}>
+        <form onSubmit={enviar} className="card-l p-6 lg:p-8 flex flex-col gap-6 text-fen-navy">
           <div>
-            <span className="eyebrow">Inscripción</span>
-            <h1 className="h-display text-3xl lg:text-[40px] mt-2">Actualización Tributaria <span className="grad-text">2027.</span></h1>
+            <span className="eyebrow-l">Inscripción</span>
+            <h1 className="h-display text-3xl lg:text-[40px] !leading-[1.04] mt-2 text-fen-navy">Actualización Tributaria <span className="grad-text-l">2027.</span></h1>
           </div>
 
           <div className="flex flex-col gap-3">
-            <span className="font-mono text-[10.5px] tracking-[0.12em] text-white/55 uppercase">Modalidad</span>
-            <ModalidadTabs value={mod} onChange={(v) => { setMod(v); setN(1); }} />
-            <span className="text-[13px] text-white/55">{m.fechas} · {m.horario} · {m.intensidad} · {m.canal}</span>
+            <span className="font-mono text-[10.5px] tracking-[0.12em] text-[#280071]/80 uppercase">Modalidad</span>
+            <ModalidadTabs light value={mod} onChange={(v) => { setMod(v); setN(1); }} />
+            <span className="text-[13px] text-fen-gray">{m.fechas} · {m.horario} · {m.intensidad} · {m.canal}</span>
           </div>
 
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="flex flex-col gap-2">
-              <span className="font-mono text-[10.5px] tracking-[0.12em] text-white/55 uppercase">¿Tu empresa es afiliada a Fenalco?</span>
-              <AfiliadoToggle value={af} onChange={setAf} />
+              <span className="font-mono text-[10.5px] tracking-[0.12em] text-[#280071]/80 uppercase">¿Tu empresa es afiliada a Fenalco?</span>
+              <AfiliadoToggle light value={af} onChange={setAf} />
             </div>
             {grupo && (
               <div className="flex flex-col gap-2">
-                <span className="font-mono text-[10.5px] tracking-[0.12em] text-white/55 uppercase">Participantes</span>
-                <Participantes value={n} onChange={setN} max={maxGrupo} />
+                <span className="font-mono text-[10.5px] tracking-[0.12em] text-[#280071]/80 uppercase">Participantes</span>
+                <Participantes light value={n} onChange={setN} max={maxGrupo} />
               </div>
             )}
           </div>
@@ -141,25 +141,25 @@ export default function Inscripcion() {
           )}
 
           <div className="flex flex-col gap-3">
-            <label className="flex items-start gap-3 text-[13.5px] text-white/75">
-              <input type="checkbox" className="mt-1 accent-[#00CE7C]" checked={f.factura} onChange={set('factura')} />
+            <label className="flex items-start gap-3 text-[13.5px] text-fen-navy/85">
+              <input type="checkbox" className="mt-1 accent-[#00A363]" checked={f.factura} onChange={set('factura')} />
               Requiero factura a nombre de la empresa
             </label>
-            <label className="flex items-start gap-3 text-[13.5px] text-white/75">
-              <input type="checkbox" required className="mt-1 accent-[#00CE7C]" checked={f.acepta} onChange={set('acepta')} />
-              <span>Autorizo a Fenalco Santander el tratamiento de mis datos personales según su <a href={POLITICA_URL} target="_blank" rel="noreferrer" className="underline text-fen-greenHi">política de tratamiento de datos</a>. *</span>
+            <label className="flex items-start gap-3 text-[13.5px] text-fen-navy/85">
+              <input type="checkbox" required className="mt-1 accent-[#00A363]" checked={f.acepta} onChange={set('acepta')} />
+              <span>Autorizo a Fenalco Santander el tratamiento de mis datos personales según su <a href={POLITICA_URL} target="_blank" rel="noreferrer" className="underline text-[#00704A] font-medium">política de tratamiento de datos</a>. *</span>
             </label>
           </div>
 
-          {err && <p className="text-[13px] text-[#FF8E97]" role="alert">{err}</p>}
+          {err && <p className="text-[13px] text-[#C62828]" role="alert">{err}</p>}
 
           <button type="submit" disabled={estado === 'enviando'} className="btn-cta justify-center disabled:opacity-60">
             {estado === 'enviando' ? 'Enviando…' : 'Enviar y continuar por WhatsApp'}
           </button>
-          <p className="text-[12px] text-white/45 -mt-2">El pago se coordina con un ejecutivo de Formación Empresarial (transferencia o link de pago). Tu cupo queda confirmado al recibir el pago.</p>
+          <p className="text-[12px] text-fen-gray -mt-2">El pago se coordina con un ejecutivo de Formación Empresarial (transferencia o link de pago). Tu cupo queda confirmado al recibir el pago.</p>
         </form>
 
-        <aside className="glass-hi p-6 lg:p-7 lg:sticky lg:top-24 flex flex-col gap-4">
+        <aside className="p-6 lg:p-7 lg:sticky lg:top-24 flex flex-col gap-4 rounded-[20px] text-white" style={{ background: 'radial-gradient(90% 70% at 100% 0%, rgba(58,11,155,0.75), transparent 60%), radial-gradient(80% 60% at 0% 100%, rgba(0,206,124,0.22), transparent 60%), #050B16', boxShadow: '0 40px 80px -40px rgba(12,35,64,0.55)' }}>
           <span className="eyebrow">Resumen</span>
           <div className="font-display font-bold text-xl">Modalidad {m.nombre.toLowerCase()}</div>
           <ul className="text-[13.5px] text-white/70 flex flex-col gap-1.5">

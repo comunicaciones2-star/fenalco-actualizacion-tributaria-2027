@@ -8,26 +8,26 @@ const PASOS = [
 
 export default function Pasos() {
   return (
-    <section id="inscripcion-pasos" className="relative py-20 lg:py-28 border-t border-white/[0.06]">
+    <section id="inscripcion-pasos" className="relative py-20 lg:py-28 sec-light">
       <div className="relative max-w-6xl mx-auto px-6 lg:px-10">
         <div className="flex flex-col items-center text-center gap-4">
-          <span className="eyebrow">Cómo inscribirte</span>
-          <h2 className="h-display text-4xl lg:text-[52px] text-white">Tres pasos y <span className="grad-text">listo.</span></h2>
+          <span className="eyebrow-l">Cómo inscribirte</span>
+          <h2 className="h-display text-4xl lg:text-[52px] !leading-[1.04] text-fen-navy">Tres pasos y <span className="grad-text-l">listo.</span></h2>
         </div>
         <ol className="grid md:grid-cols-3 gap-4 mt-12">
           {PASOS.map(([n, t, d]) => (
-            <li key={n} className="glass p-6 premium-card">
-              <div className="font-mono text-fen-green text-sm tracking-[0.14em]">{n}</div>
-              <h3 className="font-display font-bold text-xl text-white mt-3 card-copy">{t}</h3>
-              <p className="text-sm text-white/65 mt-2 leading-relaxed card-copy">{d}</p>
+            <li key={n} className="card-l p-6 premium-card">
+              <div className="font-mono text-[#00704A] text-sm tracking-[0.14em]">{n}</div>
+              <h3 className="font-display font-bold text-xl text-fen-navy mt-3 card-copy">{t}</h3>
+              <p className="text-[14.5px] text-fen-gray mt-2 leading-relaxed card-copy">{d}</p>
             </li>
           ))}
         </ol>
 
         <div className="mt-12 rounded-3xl p-8 lg:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6"
-             style={{ background: 'linear-gradient(120deg, rgba(0,206,124,0.16), rgba(40,0,113,0.35))', border: '1px solid rgba(0,206,124,0.30)' }}>
+             style={{ background: 'radial-gradient(90% 120% at 100% 0%, rgba(58,11,155,0.9), transparent 60%), radial-gradient(70% 120% at 0% 100%, rgba(0,206,124,0.35), transparent 60%), #050B16', boxShadow: '0 40px 80px -40px rgba(12,35,64,0.6)' }}>
           <div>
-            <h3 className="h-display text-3xl lg:text-4xl text-white">Inscripciones abiertas.</h3>
+            <h3 className="h-display text-3xl lg:text-4xl !leading-[1.04] text-white">Inscripciones abiertas.</h3>
             <p className="text-white/70 mt-2">Atiende: {CONTACTO.nombre} · {CONTACTO.cargo}</p>
           </div>
           <div className="flex flex-wrap gap-3">

@@ -2,13 +2,13 @@ import { useState } from 'react';
 import { MODALIDADES, EXPERTOS, calcularTarifa, fmtCOP, preventaActiva, waLink } from '../config.js';
 import { FOTOS } from './Hero.jsx';
 
-export function ModalidadTabs({ value, onChange }) {
+export function ModalidadTabs({ value, onChange, light = false }) {
   return (
-    <div role="tablist" aria-label="Modalidad" className="inline-grid grid-cols-2 p-1 rounded-full bg-white/[0.04] border border-white/10">
+    <div role="tablist" aria-label="Modalidad" className={`inline-grid grid-cols-2 p-1 rounded-full ${light ? 'bg-white border border-[#0C2340]/15' : 'bg-white/[0.04] border border-white/10'}`}>
       {Object.values(MODALIDADES).map(m => (
         <button key={m.id} role="tab" aria-selected={value === m.id} onClick={() => onChange(m.id)}
                 className={`px-5 sm:px-7 py-2.5 rounded-full font-display font-semibold text-sm transition
-                  ${value === m.id ? 'bg-fen-green text-[#04140B] shadow-cta' : 'text-white/70 hover:text-white'}`}>
+                  ${value === m.id ? 'bg-fen-green text-[#04140B] shadow-cta' : light ? 'text-fen-navy/70 hover:text-fen-navy' : 'text-white/70 hover:text-white'}`}>
           {m.nombre}
         </button>
       ))}
@@ -16,13 +16,13 @@ export function ModalidadTabs({ value, onChange }) {
   );
 }
 
-export function AfiliadoToggle({ value, onChange }) {
+export function AfiliadoToggle({ value, onChange, light = false }) {
   return (
     <div role="radiogroup" aria-label="Tipo de participante" className="grid grid-cols-2 gap-2">
       {[[true, 'Soy afiliado'], [false, 'No soy afiliado']].map(([v, l]) => (
         <button key={l} role="radio" aria-checked={value === v} onClick={() => onChange(v)}
                 className={`rounded-xl px-3 py-2.5 text-[13px] font-medium border transition
-                  ${value === v ? 'border-fen-green/60 bg-fen-green/10 text-fen-greenHi' : 'border-white/10 text-white/65 hover:border-white/25'}`}>
+                  ${value === v ? (light ? 'border-[#00A363] bg-[#00CE7C]/10 text-[#00704A] font-semibold' : 'border-fen-green/60 bg-fen-green/10 text-fen-greenHi') : (light ? 'border-[#0C2340]/15 bg-white text-fen-gray hover:border-[#0C2340]/35' : 'border-white/10 text-white/65 hover:border-white/25')}`}>
           {l}
         </button>
       ))}
@@ -30,14 +30,14 @@ export function AfiliadoToggle({ value, onChange }) {
   );
 }
 
-export function Participantes({ value, onChange, max = 5 }) {
-  const btn = 'w-9 h-9 rounded-lg border border-white/15 grid place-items-center text-lg text-white/80 hover:bg-white/5 disabled:opacity-30';
+export function Participantes({ value, onChange, max = 5, light = false }) {
+  const btn = `w-9 h-9 rounded-lg border grid place-items-center text-lg disabled:opacity-30 ${light ? 'border-[#0C2340]/20 bg-white text-fen-navy hover:bg-[#0C2340]/5' : 'border-white/15 text-white/80 hover:bg-white/5'}`;
   return (
     <div className="flex items-center gap-3">
       <button type="button" className={btn} onClick={() => onChange(Math.max(1, value - 1))} disabled={value <= 1} aria-label="Menos">−</button>
-      <span className="font-display font-bold text-xl w-10 text-center tabular-nums" aria-live="polite">{value}{value > max ? '' : ''}</span>
+      <span className="font-display font-bold text-xl w-10 text-center tabular-nums" aria-live="polite">{value}</span>
       <button type="button" className={btn} onClick={() => onChange(Math.min(max + 1, value + 1))} disabled={value > max} aria-label="Más">+</button>
-      <span className="text-[12.5px] text-white/55">{value > max ? `Más de ${max}` : value === 1 ? 'persona' : 'personas'}</span>
+      <span className={`text-[12.5px] ${light ? 'text-fen-gray' : 'text-white/55'}`}>{value > max ? `Más de ${max}` : value === 1 ? 'persona' : 'personas'}</span>
     </div>
   );
 }
@@ -70,7 +70,7 @@ export default function Modalidades() {
       <div className="relative max-w-6xl mx-auto px-6 lg:px-10">
         <div className="flex flex-col items-center text-center gap-4">
           <span className="eyebrow">Modalidades e inversión</span>
-          <h2 className="h-display text-4xl lg:text-[52px] text-white">Elige cómo <span className="grad-text">vivirlo.</span></h2>
+          <h2 className="h-display text-4xl lg:text-[52px] !leading-[1.04] text-white">Elige cómo <span className="grad-text">vivirlo.</span></h2>
           <p className="text-white/65 max-w-xl">Mismo temario, dos formatos. Selecciona la modalidad y tu tipo de participante para ver la inversión.</p>
           <div className="mt-3"><ModalidadTabs value={mod} onChange={(v) => { setMod(v); setN(1); }} /></div>
         </div>
