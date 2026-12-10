@@ -20,11 +20,11 @@ export const EVENT = {
 // (transferencia, link de pago, etc.). No hay pasarela en la landing.
 // PENDIENTE confirmar ejecutivo de atención (por defecto: quien solicitó las piezas).
 export const CONTACTO = {
-  nombre: env.VITE_CONTACTO_NOMBRE || 'Leidy Julieth Luna Gamboa',
+  nombre: env.VITE_CONTACTO_NOMBRE || 'Lilibeth Quintanilla',
   cargo: 'Ejecutiva de Formación Empresarial',
-  telVisible: env.VITE_CONTACTO_TEL || '315 822 3711',
-  wa: env.VITE_CONTACTO_WA || '573158223711',
-  email: env.VITE_CONTACTO_EMAIL || 'ejecutivaformacion5@fenalcosantander.com.co',
+  telVisible: env.VITE_CONTACTO_TEL || '310 235 5262',
+  wa: env.VITE_CONTACTO_WA || '573102355262',
+  email: env.VITE_CONTACTO_EMAIL || 'ejecutivaformacion1@fenalcosantander.com.co',
 };
 
 export const EXPERTOS = {

@@ -12,7 +12,7 @@ export default function Temario() {
             <span className="eyebrow-l">Contenido académico</span>
           </div>
           <h2 className="h-display text-4xl lg:text-[52px] !leading-[1.04] text-fen-navy mt-4">
-            4 temas.<br />Casos guiados.<br /><span className="grad-text-l">Cierre 2026.</span>
+            4 temas.<br />Casos guiados.
           </h2>
           <p className="text-fen-gray mt-5 max-w-md leading-relaxed">
             El mismo temario en las dos modalidades. En la online, cada tema lo dicta un experto
