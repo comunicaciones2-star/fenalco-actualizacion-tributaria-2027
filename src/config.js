@@ -7,6 +7,25 @@
 const env = import.meta.env;
 const num = (v, fallback) => (v === undefined || v === '' ? fallback : Number(v));
 
+// Habeas data: basado en el texto oficial de NEXO (fenalco-crm config/consentimientoDatos.js).
+// Sin teléfono de contacto: las fuentes oficiales no coinciden, lo valida Jurídico.
+
+// Todos los valores de la landing son MÁS IVA (instrucción de la Gerencia de Formación).
+export const IVA = '+ IVA';
+export const NOTA_IVA = 'Valores más IVA';
+
+export const POLITICA_DATOS_URL = env.VITE_POLITICA_DATOS_URL || 'https://fenalcosantander.com.co/tratamiento-de-datos/';
+export const TEXTO_AUTORIZACION_DATOS =
+  'Autorizo a FENALCO Santander, NIT 890.201.284-7, para recolectar, almacenar, consultar, ' +
+  'actualizar, usar y conservar mis datos personales, así como contactarme, con el fin de ' +
+  'gestionar mi participación en el Seminario-Taller Actualización Tributaria 2027 y mantenerme ' +
+  'informado sobre futuras actividades, eventos, capacitaciones, programas, servicios, beneficios, ' +
+  'convocatorias y demás iniciativas institucionales y comerciales de FENALCO Santander, incluyendo ' +
+  'el envío de información y material publicitario, promocional y comercial. Podré ejercer mis ' +
+  'derechos de consulta, actualización, rectificación, supresión y revocatoria a través de ' +
+  'habeasdata@fenalcosantander.com.co o en Carrera 20 # 36 - 49, Bucaramanga, ' +
+  'Santander. Declaro conocer la Política de Tratamiento de Datos Personales disponible en';
+
 export const EVENT = {
   nombre: 'Actualización Tributaria 2027',
   tipo: 'Seminario · Taller',
@@ -90,10 +109,9 @@ export const MODALIDADES = {
       plena: 350000,
       afiliado: 250000,
       particular: 300000,
-      // PENDIENTE: ¿existe tarifa de grupo online? null = no se muestra.
-      grupo: env.VITE_ONLINE_GRUPO_AFILIADO
-        ? { min: 3, max: 5, afiliado: num(env.VITE_ONLINE_GRUPO_AFILIADO), particular: num(env.VITE_ONLINE_GRUPO_PARTICULAR) }
-        : null,
+      grupo: { min: 3, max: 5, afiliado: 237500, particular: 285000 },
+      // Etiquetas de la tarifa individual (sobre la plena de $350.000).
+      etiquetas: { afiliado: 'Incluye bono de $100.000', particular: 'Incluye bono de $50.000' },
     },
   },
   presencial: {
@@ -122,7 +140,7 @@ export const MODALIDADES = {
   },
 };
 
-// Devuelve { valor, etiqueta, esGrupo, consultar }
+// Emprendedor = tarifa particular (esAfiliado=false). Devuelve { valor, etiqueta, esGrupo, consultar }
 export function calcularTarifa({ modalidad, esAfiliado, participantes = 1, now = new Date() }) {
   const p = MODALIDADES[modalidad].precios;
   const tipo = esAfiliado ? 'afiliado' : 'particular';
@@ -134,6 +152,7 @@ export function calcularTarifa({ modalidad, esAfiliado, participantes = 1, now =
     return { valor: p.grupo[tipo], esGrupo: true, etiqueta: `Grupo de ${p.grupo.min} a ${p.grupo.max} · por persona` };
   }
   const pre = modalidad === 'presencial' ? 'Preventa ' : '';
+  if (p.etiquetas) return { valor: p[tipo], etiqueta: p.etiquetas[tipo] };
   return { valor: p[tipo], etiqueta: pre + (esAfiliado ? 'afiliado' : 'particular') };
 }
 

@@ -1,4 +1,4 @@
-import { EXPERTOS, TEMAS, MODALIDADES, fmtCOP, preventaActiva } from '../config.js';
+import { EXPERTOS, TEMAS, MODALIDADES, IVA, fmtCOP, preventaActiva } from '../config.js';
 import cesar from '../assets/cesar-anzola.webp';
 import edgar from '../assets/edgar-castaneda.webp';
 import carlos from '../assets/carlos-guerra.webp';
@@ -18,7 +18,7 @@ export default function Hero() {
     [on.fechasCorto.replace(' 2027', ''), 'ONLINE · ZOOM'],
     [pr.fechasCorto.replace(' 2027', ''), 'PRESENCIAL'],
     ['12 h · 8 h', 'INTENSIDAD'],
-    [`$${on.precios.afiliado / 1000}K`, 'DESDE · AFILIADO'],
+    [`$${on.precios.afiliado / 1000}K`, 'DESDE · AFILIADO', IVA],
   ];
   return (
     <section id="top" className="relative overflow-hidden">
@@ -54,10 +54,10 @@ export default function Hero() {
           </div>
 
           <div className="mt-4 pt-5 border-t border-white/[0.08] grid grid-cols-2 sm:grid-cols-4 gap-5">
-            {stats.map(([v, l]) => (
+            {stats.map(([v, l, sfx]) => (
               <div key={l}>
                 <div className="font-display font-bold text-xl sm:text-[22px] text-white">
-                  {v.startsWith('$') ? <>$<span className="text-fen-green">{v.slice(1)}</span></> : v}
+                  {v.startsWith('$') ? <>$<span className="text-fen-green">{v.slice(1)}</span></> : v}{sfx && <span className="text-[13px] font-medium text-white/60"> {sfx}</span>}
                 </div>
                 <div className="font-mono text-[10px] text-white/50 tracking-[0.12em] mt-0.5">{l}</div>
               </div>
@@ -95,7 +95,7 @@ export default function Hero() {
           </div>
           {preventaActiva() && <div className="hidden md:block absolute -right-4 -top-5 z-20">
             <span className="badge green !py-2 !px-3.5" style={{ background: 'rgba(5,11,22,0.85)' }}>
-              <span className="dot" />Presencial · {fmtCOP(pr.precios.afiliado)} preventa afiliado
+              <span className="dot" />Presencial · {fmtCOP(pr.precios.afiliado)} {IVA} preventa afiliado
             </span>
           </div>}
         </div>

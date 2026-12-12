@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MODALIDADES, EXPERTOS, calcularTarifa, fmtCOP, preventaActiva, waLink } from '../config.js';
+import { MODALIDADES, EXPERTOS, IVA, NOTA_IVA, calcularTarifa, fmtCOP, preventaActiva, waLink } from '../config.js';
 import { FOTOS } from './Hero.jsx';
 
 export function ModalidadTabs({ value, onChange, light = false }) {
@@ -23,6 +23,23 @@ export function AfiliadoToggle({ value, onChange, light = false }) {
         <button key={l} role="radio" aria-checked={value === v} onClick={() => onChange(v)}
                 className={`rounded-xl px-3 py-2.5 text-[13px] font-medium border transition
                   ${value === v ? (light ? 'border-[#00A363] bg-[#00CE7C]/10 text-[#00704A] font-semibold' : 'border-fen-green/60 bg-fen-green/10 text-fen-greenHi') : (light ? 'border-[#0C2340]/15 bg-white text-fen-gray hover:border-[#0C2340]/35' : 'border-white/10 text-white/65 hover:border-white/25')}`}>
+          {l}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+// Vínculo con Fenalco: mismas opciones que el campo "afiliacion" de NEXO.
+export const VINCULOS = [['afiliado', 'Soy afiliado'], ['no_afiliado', 'No soy afiliado'], ['emprendedor', 'Soy emprendedor']];
+
+export function VinculoToggle({ value, onChange }) {
+  return (
+    <div role="radiogroup" aria-label="Vínculo con Fenalco Santander" className="grid grid-cols-3 gap-2">
+      {VINCULOS.map(([v, l]) => (
+        <button type="button" key={v} role="radio" aria-checked={value === v} onClick={() => onChange(v)}
+                className={`rounded-xl px-2 py-2.5 text-[13px] font-medium border transition
+                  ${value === v ? 'border-[#00A363] bg-[#00CE7C]/10 text-[#00704A] font-semibold' : 'border-[#0C2340]/15 bg-white text-fen-gray hover:border-[#0C2340]/35'}`}>
           {l}
         </button>
       ))}
@@ -128,12 +145,14 @@ export default function Modalidades() {
                 </>
               ) : (
                 <>
-                  <div className="font-mono text-[12px] text-white/40 line-through">{fmtCOP(m.precios.plena)}</div>
+                  <div className="font-mono text-[12px] text-white/40 line-through">{fmtCOP(m.precios.plena)} {IVA}</div>
                   <div className="font-display font-bold text-[44px] leading-none text-white mt-1 tabular-nums">
                     <span className="text-fen-green">$</span>{t.valor.toLocaleString('es-CO')}
+                    <span className="text-[16px] font-medium text-white/60 ml-2">{IVA}</span>
                   </div>
                   <div className="font-mono text-[11px] tracking-[0.1em] text-fen-greenHi uppercase mt-2">{t.etiqueta}</div>
-                  {t.esGrupo && <div className="text-[13px] text-white/60 mt-1">Total {n} personas: {fmtCOP(t.valor * n)}</div>}
+                  {t.esGrupo && <div className="text-[13px] text-white/60 mt-1">Total {n} personas: {fmtCOP(t.valor * n)} {IVA}</div>}
+                  <div className="text-[12px] text-white/45 mt-2">{NOTA_IVA}</div>
                 </>
               )}
             </div>

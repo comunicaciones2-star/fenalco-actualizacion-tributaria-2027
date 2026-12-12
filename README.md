@@ -17,12 +17,12 @@ React 18 + Vite 5 + Tailwind 3. Despliegue en Vercel (preset **Vite**).
 | Registro en NEXO | `api/crm/preinscripcion.js` + `CRM_*` en Vercel |
 
 ## Pendientes (marcados `PENDIENTE` en el código)
-- Ejecutivo de atención / WhatsApp (por defecto: Leidy Julieth Luna Gamboa, 315 822 3711).
+- Ejecutivo de atención / WhatsApp Lilibeth Quintanilla, 310 235 5262, ejecutivaformacion1@fenalcosantander.com.co (por defecto en `src/config.js`).
 - Tarifas presencial **después** de la preventa → hoy muestra "Consulta la tarifa".
-- ¿Tarifa grupal online? → hoy no se ofrece.
 - Hora de inicio/fin de la jornada presencial.
-- URL de la política de tratamiento de datos.
-- Slugs de los eventos en NEXO (uno por modalidad).
+- Teléfono de habeas data: omitido del texto de autorización hasta que Jurídico valide la fuente oficial.
+- Todos los valores se muestran "+ IVA" (instrucción de la Gerente de Formación).
+- Evento propio de NEXO para presencial (mientras tanto se usa el slug online con `respuestas.modalidad = "presencial"`).
 
 ## Desarrollo
 ```bash
